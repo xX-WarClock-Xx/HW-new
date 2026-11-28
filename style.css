@@ -1,0 +1,570 @@
+/* Базовый сброс стилей */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg-page: #F7F7F8;
+  --bg-card: #FFFFFF;
+  --bg-btn-secondary: #F3F4F6;
+  --bg-btn-secondary-hover: #E5E7EB;
+  --bg-footer: #1E1E1E;
+  --color-primary: #0077FF;
+  --color-primary-hover: #0066DB;
+  --color-text-main: #18181B;
+  --color-text-secondary: #6B7280;
+  --border-card: #EFEFF1;
+  --radius-card: 20px;
+  --radius-btn: 10px;
+  --container-width: 1160px;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background-color: var(--bg-page);
+  color: var(--color-text-main);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* Контейнер */
+.container {
+  width: 100%;
+  max-width: calc(var(--container-width) + 32px);
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+/* Шапка (Header) */
+.header {
+  background-color: var(--bg-card);
+  border-bottom: 1px solid var(--border-card);
+  height: 72px;
+  display: flex;
+  align-items: center;
+}
+
+.header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+.nav__link {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--color-text-main);
+  transition: color 0.15s ease;
+}
+
+.nav__link:hover {
+  color: var(--color-primary);
+}
+
+.burger-btn {
+  display: none;
+  width: 36px;
+  height: 36px;
+  border: 1px solid #E5E7EB;
+  border-radius: 8px;
+  background-color: var(--bg-card);
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  cursor: pointer;
+}
+
+.burger-btn span {
+  display: block;
+  width: 16px;
+  height: 1.5px;
+  background-color: var(--color-text-main);
+  border-radius: 2px;
+}
+
+/* Кнопки */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 500;
+  border-radius: var(--radius-btn);
+  padding: 11px 20px;
+  transition: background-color 0.15s ease, opacity 0.15s ease;
+  cursor: pointer;
+  border: none;
+  text-align: center;
+}
+
+.btn--primary {
+  background-color: var(--color-primary);
+  color: #FFFFFF;
+}
+
+.btn--primary:hover {
+  background-color: var(--color-primary-hover);
+}
+
+.btn--secondary {
+  background-color: var(--bg-btn-secondary);
+  color: var(--color-text-main);
+}
+
+.btn--secondary:hover {
+  background-color: var(--bg-btn-secondary-hover);
+}
+
+.btn--white {
+  background-color: #FFFFFF;
+  color: var(--color-text-main);
+  font-weight: 500;
+}
+
+.btn--white:hover {
+  background-color: #F3F4F6;
+}
+
+.btn--full {
+  width: 100%;
+}
+
+/* Основная область */
+.main {
+  flex: 1;
+  padding-top: 20px;
+  padding-bottom: 24px;
+}
+
+/* Хлебные крошки */
+.breadcrumbs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--color-text-secondary);
+  margin-bottom: 20px;
+}
+
+.breadcrumbs__link:hover {
+  color: var(--color-text-main);
+}
+
+.breadcrumbs__sep {
+  color: #9CA3AF;
+}
+
+.breadcrumbs__current {
+  color: var(--color-text-main);
+  font-weight: 500;
+}
+
+/* Базовая карточка */
+.card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-card);
+  border-radius: var(--radius-card);
+}
+
+/* Hero-карточка вакансии */
+.hero-card {
+  padding: 28px 32px;
+  margin-bottom: 20px;
+}
+
+.hero-card__company {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-text-main);
+  margin-bottom: 8px;
+}
+
+.hero-card__title {
+  font-size: 36px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--color-text-main);
+  margin-bottom: 28px;
+}
+
+.hero-card__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.hero-card__badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  background-color: var(--color-primary);
+  color: #FFFFFF;
+  font-size: 18px;
+  font-weight: 500;
+  padding: 7px 18px;
+  border-radius: 10px;
+  line-height: 1.3;
+}
+
+.hero-card__date {
+  font-size: 13px;
+  color: var(--color-text-secondary);
+  white-space: nowrap;
+}
+
+/* Двухколоночная сетка */
+.vacancy-grid {
+  display: grid;
+  grid-template-columns: 340px 1fr;
+  gap: 20px;
+  align-items: start;
+}
+
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Карточка отклика */
+.action-card {
+  padding: 24px;
+}
+
+.action-card__title {
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 16px;
+}
+
+.action-card__buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* Карточка компании */
+.company-card {
+  padding: 24px;
+}
+
+.company-card__header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.vk-logo {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background-color: var(--color-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.company-card__name {
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.company-card__desc {
+  font-size: 13px;
+  line-height: 1.5;
+  color: #374151;
+  margin-bottom: 20px;
+}
+
+/* Карточка описания вакансии */
+.description-card {
+  padding: 28px 32px;
+}
+
+.desc-section + .desc-section {
+  margin-top: 24px;
+}
+
+.desc-section__title {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--color-text-main);
+  margin-bottom: 12px;
+}
+
+.desc-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.desc-list li {
+  position: relative;
+  padding-left: 14px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #27272A;
+}
+
+.desc-list li::before {
+  content: '•';
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: var(--color-text-main);
+  font-weight: 700;
+}
+
+/* Футер */
+.footer-wrapper {
+  padding-bottom: 32px;
+}
+
+.footer-card {
+  background-color: var(--bg-footer);
+  color: #FFFFFF;
+  border-radius: var(--radius-card);
+  padding: 32px 36px;
+  min-height: 220px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr auto;
+}
+
+.footer-card__left {
+  display: flex;
+  align-items: flex-start;
+  gap: 24px;
+}
+
+.footer-logo {
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #FFFFFF;
+  line-height: 38px;
+}
+
+.footer-card__btn {
+  padding: 9px 18px;
+  font-size: 13px;
+}
+
+.footer-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.footer-nav__link {
+  font-size: 15px;
+  color: #F3F4F6;
+  transition: opacity 0.15s ease;
+  width: fit-content;
+}
+
+.footer-nav__link:hover {
+  opacity: 0.75;
+}
+
+.footer-card__copy {
+  grid-column: 1 / 2;
+  align-self: end;
+  font-size: 13px;
+  color: #D1D5DB;
+}
+
+/* Адаптив под планшеты */
+@media (max-width: 960px) {
+  .vacancy-grid {
+    grid-template-columns: 290px 1fr;
+  }
+
+  .hero-card__title {
+    font-size: 28px;
+  }
+}
+
+/* Адаптив под мобильные экраны (iPhone 16 и др.) */
+@media (max-width: 768px) {
+  .header {
+    height: 60px;
+  }
+
+  .nav,
+  .header__btn {
+    display: none;
+  }
+
+  .burger-btn {
+    display: flex;
+  }
+
+  .main {
+    padding-top: 14px;
+    padding-bottom: 16px;
+  }
+
+  .breadcrumbs {
+    font-size: 12px;
+    gap: 6px;
+    margin-bottom: 14px;
+    line-height: 1.4;
+  }
+
+  .hero-card {
+    padding: 18px 16px;
+    border-radius: 16px;
+    margin-bottom: 12px;
+  }
+
+  .hero-card__company {
+    font-size: 12px;
+    margin-bottom: 4px;
+  }
+
+  .hero-card__title {
+    font-size: 22px;
+    line-height: 1.25;
+    margin-bottom: 18px;
+  }
+
+  .hero-card__footer {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .hero-card__badges {
+    gap: 6px;
+  }
+
+  .badge {
+    font-size: 13px;
+    padding: 5px 12px;
+    border-radius: 8px;
+  }
+
+  .hero-card__date {
+    font-size: 11px;
+  }
+
+  /* Одноколоночный поток на мобильном */
+  .vacancy-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .sidebar {
+    gap: 12px;
+  }
+
+  .action-card,
+  .company-card,
+  .description-card {
+    padding: 18px 16px;
+    border-radius: 16px;
+  }
+
+  .action-card__title {
+    font-size: 20px;
+    margin-bottom: 14px;
+  }
+
+  .company-card__name {
+    font-size: 18px;
+  }
+
+  .company-card__desc {
+    font-size: 12px;
+    margin-bottom: 16px;
+  }
+
+  .desc-section + .desc-section {
+    margin-top: 20px;
+  }
+
+  .desc-section__title {
+    font-size: 14px;
+    margin-bottom: 10px;
+  }
+
+  .desc-list {
+    gap: 6px;
+  }
+
+  .desc-list li {
+    font-size: 13px;
+  }
+
+  /* Мобильный футер */
+  .footer-wrapper {
+    padding-bottom: 16px;
+  }
+
+  .footer-card {
+    display: flex;
+    flex-direction: column;
+    padding: 24px 18px;
+    border-radius: 16px;
+    min-height: auto;
+  }
+
+  .footer-card__left {
+    flex-direction: column;
+    gap: 14px;
+    margin-bottom: 36px;
+  }
+
+  .footer-logo {
+    line-height: 1.2;
+  }
+
+  .footer-nav {
+    gap: 14px;
+    margin-bottom: 36px;
+  }
+
+  .footer-nav__link {
+    font-size: 14px;
+  }
+
+  .footer-card__copy {
+    align-self: flex-start;
+  }
+}
